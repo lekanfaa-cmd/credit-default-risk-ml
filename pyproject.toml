@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "creditrisk"
+version = "1.0.0"
+description = "End-to-end credit default risk modelling: leakage-safe pipeline, calibration, cost-optimal decisions, fairness and drift monitoring"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scipy", "scikit-learn>=1.6", "matplotlib", "joblib", "PyYAML"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests", "api"]

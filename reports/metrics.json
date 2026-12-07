@@ -1,0 +1,83 @@
+{
+  "n_rows": 30000,
+  "default_rate": 0.1183,
+  "split_sizes": {
+    "train": 18000,
+    "calibration": 3000,
+    "threshold": 3000,
+    "test": 6000
+  },
+  "selected_model": "logistic_regression",
+  "test_metrics_calibrated": {
+    "roc_auc": 0.7933095689646614,
+    "gini": 0.5866191379293229,
+    "pr_auc": 0.43616133012177466,
+    "ks": 0.45300644127570044,
+    "brier": 0.09477134730600052,
+    "log_loss": 0.32006217229887035,
+    "base_rate": 0.13216666666666665,
+    "mean_predicted": 0.11202156147337433
+  },
+  "test_metrics_uncalibrated": {
+    "roc_auc": 0.7933095689646614,
+    "gini": 0.5866191379293229,
+    "pr_auc": 0.43616133012177466,
+    "ks": 0.45300644127570044,
+    "brier": 0.09477134730600052,
+    "log_loss": 0.32006217229887035,
+    "base_rate": 0.13216666666666665,
+    "mean_predicted": 0.11202156147337433
+  },
+  "test_bootstrap_95ci": {
+    "roc_auc": [
+      0.7779177998087262,
+      0.8109933264835223
+    ],
+    "pr_auc": [
+      0.3995381081339746,
+      0.47083604520444905
+    ],
+    "ks": [
+      0.4280907819888595,
+      0.49004643575621243
+    ]
+  },
+  "operating_point": {
+    "threshold": 0.17499999999999996,
+    "approval_rate": 0.8125,
+    "bad_rate_among_approved": 0.07753846153846154,
+    "default_recall": 0.5233291298865069,
+    "reject_precision": 0.3688888888888889,
+    "tp": 415,
+    "fp": 710,
+    "fn": 378,
+    "tn": 4497
+  },
+  "business": {
+    "cost_model": 5554181.0,
+    "cost_approve_everyone": 9057666.0,
+    "cost_reject_everyone": 9900551.0,
+    "saving_vs_approve_all": 3503485.0,
+    "saving_vs_approve_all_pct": 38.679776887334995
+  },
+  "ablation": {
+    "with_engineered_features": {
+      "pr_auc": 0.43616133012177466,
+      "roc_auc": 0.7933095689646614
+    },
+    "raw_features_only": {
+      "pr_auc": 0.39891576597608597,
+      "roc_auc": 0.787328194100918
+    }
+  },
+  "calibration_choice": "none",
+  "calibration_brier_candidates": {
+    "none": 0.10099447131803821,
+    "sigmoid": 0.10173170782963022,
+    "isotonic": 0.10212813798738452
+  },
+  "score_psi_train_vs_test": 0.001956770312206643,
+  "n_features_drift_alert": 0,
+  "n_subgroup_flags": 0,
+  "runtime_seconds": 147.8
+}

@@ -1,0 +1,57 @@
+{
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-07T11:50:30+00:00",
+  "model_family": "logistic_regression",
+  "best_params": {
+    "C": 0.0745934328572655
+  },
+  "calibration": "none",
+  "calibration_brier_candidates": {
+    "none": 0.10099447131803821,
+    "sigmoid": 0.10173170782963022,
+    "isotonic": 0.10212813798738452
+  },
+  "decision_threshold": 0.17499999999999996,
+  "business_assumptions": {
+    "lgd": 0.6,
+    "margin": 0.1
+  },
+  "feature_inputs": [
+    "annual_income",
+    "employment_years",
+    "loan_amount",
+    "term_months",
+    "interest_rate",
+    "installment",
+    "credit_score",
+    "num_credit_lines",
+    "credit_utilization",
+    "delinquencies_2y",
+    "months_since_last_delinquency",
+    "inquiries_6m",
+    "existing_monthly_debt",
+    "education",
+    "home_ownership",
+    "loan_purpose"
+  ],
+  "excluded_from_model_audit_only": [
+    "age",
+    "region"
+  ],
+  "train_window": [
+    "2022-01-01",
+    "2023-10-18"
+  ],
+  "test_window": [
+    "2024-05-21",
+    "2024-12-30"
+  ],
+  "data_fingerprint_train": "e2f3b99b62eee089",
+  "seed": 42,
+  "environment": {
+    "python": "3.12.3",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  }
+}

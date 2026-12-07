@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+.ipynb_checkpoints/
+data/raw/
+reports/quick/
+models/quick/
+scored_sample.csv
+.DS_Store

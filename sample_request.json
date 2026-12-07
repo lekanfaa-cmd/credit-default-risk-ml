@@ -1,0 +1,18 @@
+{
+  "annual_income": 70000.0,
+  "employment_years": 5.0,
+  "loan_amount": 21540.0,
+  "term_months": 36,
+  "interest_rate": 8.14,
+  "installment": 676.38,
+  "credit_score": 676.0,
+  "num_credit_lines": 7,
+  "credit_utilization": null,
+  "delinquencies_2y": 1,
+  "months_since_last_delinquency": 55.0,
+  "inquiries_6m": 3,
+  "existing_monthly_debt": 337.97,
+  "education": "bachelors",
+  "home_ownership": "mortgage",
+  "loan_purpose": "debt_consolidation"
+}

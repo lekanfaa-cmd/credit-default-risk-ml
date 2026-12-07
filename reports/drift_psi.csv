@@ -1,0 +1,14 @@
+feature,psi,alert
+months_since_last_delinquency,0.005548142513938365,False
+num_credit_lines,0.0026215195787467607,False
+existing_monthly_debt,0.002456907818570909,False
+installment,0.002271268667936886,False
+annual_income,0.0019023373117271088,False
+employment_years,0.0017801185630272893,False
+credit_score,0.0015609391119915331,False
+credit_utilization,0.0014412730426411487,False
+interest_rate,0.0012484570527371015,False
+loan_amount,0.0009713849316502482,False
+term_months,0.0006053679806023155,False
+inquiries_6m,0.0003295505719901766,False
+delinquencies_2y,4.020355039267359e-05,False

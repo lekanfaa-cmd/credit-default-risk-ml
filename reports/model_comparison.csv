@@ -1,0 +1,5 @@
+model,cv_pr_auc,cv_pr_auc_std,best_params,test_pr_auc,selected
+dummy_prior,0.1097037037037037,0.0038759927265040383,{},0.13216666666666665,False
+logistic_regression,0.3981333635970847,0.016077447929157135,"{""C"": 0.0745934328572655}",0.43616133012177466,True
+random_forest,0.37318840775542333,0.01963643934039609,"{""max_depth"": 8, ""max_features"": ""sqrt"", ""min_samples_leaf"": 32, ""n_estimators"": 224}",0.40896457598118413,False
+hist_gradient_boosting,0.3708387292910294,0.02103356152210332,"{""l2_regularization"": 0.014618962793704957, ""learning_rate"": 0.08182441148887568, ""max_depth"": 4, ""max_iter"": 337, ""max_leaf_nodes"": 23, ""min_samples_leaf"": 34}",0.4145049814572,False

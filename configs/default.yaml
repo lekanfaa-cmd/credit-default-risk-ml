@@ -1,0 +1,34 @@
+seed: 42
+
+data:
+  n_samples: 30000
+  target_rate: 0.12            # long-run default rate the generator is calibrated to
+  path: data/raw/loan_applications.csv
+
+split:                         # chronological split (no shuffling -> no look-ahead)
+  train: 0.60
+  valid: 0.20                  # remaining 0.20 is the untouched test set
+
+cv:
+  folds: 3
+  n_iter: 10
+  scoring: average_precision   # PR-AUC is the right ranking metric at ~12% prevalence
+  models:
+    - logistic_regression
+    - random_forest
+    - hist_gradient_boosting
+
+business:                      # drives the cost-optimal approval threshold
+  lgd: 0.60                    # loss given default, as a fraction of loan amount
+  margin: 0.10                 # profit forgone when a good applicant is rejected
+
+evaluation:
+  n_bootstrap: 500
+  perm_repeats: 5
+  perm_sample: 3000
+  psi_alert: 0.20
+  adverse_impact_floor: 0.80   # four-fifths rule used as a screening heuristic
+
+paths:
+  models: models
+  reports: reports
