@@ -10,14 +10,7 @@
 - **Decision rule:** reject if PD >= **0.175**, chosen to minimise expected money lost (LGD 60% on approved defaulters,
   10% margin forgone on rejected good loans), tuned on a window disjoint from the test set.
 
-## Intended use
-Portfolio / educational demonstration of an end-to-end risk-modelling workflow.
-**Not for real lending decisions.** The data are synthetic.
 
-## Data
-Synthetic, seeded generator (`creditrisk.data`): 30,000 applications, Jan 2022 - Dec 2024, ~11.8% default rate,
-skewed incomes, structural + random missingness, a non-linear DTI effect, a utilisation x DTI interaction, and a
-macro-stress shift in the last ~30% of the period. Chronological split: 60% train / 10% calibration / 10% threshold / 20% test.
 
 ## Performance (held-out future period, n = 6,000)
 | Metric | Value |
