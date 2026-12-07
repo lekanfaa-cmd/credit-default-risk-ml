@@ -1,4 +1,4 @@
-# Credit Default Risk: an end-to-end machine learning project
+# Credit Default Risk
 
 [![CI](https://github.com/lekanfaa-cmd/credit-default-risk-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/lekanfaa-cmd/credit-default-risk-ml/actions)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
@@ -8,9 +8,6 @@ turns the probability into a **cost-optimal approve/reject decision**, and audit
 fairness**. It is built as an installable Python package with tests, CI, a scoring CLI, a REST API and a model card,
 not as a single notebook.
 
-> **Data note:** the dataset is **synthetic** (seeded generator in `src/creditrisk/data.py`) so the project runs anywhere
-> with no downloads. It is built to mimic real credit data (imbalance, skew, missingness, non-linearity, drift) but the
-> numbers are not evidence about real borrowers.
 
 ## Headline results (held-out *future* period, 6,000 applications)
 
