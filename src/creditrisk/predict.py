@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import joblib
@@ -17,7 +18,8 @@ from .config import ROOT
 
 class Scorer:
     def __init__(self, model_dir: str | Path | None = None):
-        d = Path(model_dir) if model_dir else ROOT / "models"
+        # CREDITRISK_MODEL_DIR lets CI point the scorer at a model trained in the same environment
+        d = Path(model_dir) if model_dir else ROOT / os.environ.get("CREDITRISK_MODEL_DIR", "models")
         self.model = joblib.load(d / "credit_model.joblib")
         self.meta = json.loads((d / "model_metadata.json").read_text())
         self.threshold = float(self.meta["decision_threshold"])

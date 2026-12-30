@@ -137,7 +137,7 @@ def validate(df: pd.DataFrame) -> None:
         raise ValueError("Duplicate applicant_id values found")
     if not set(df[S.TARGET].unique()) <= {0, 1}:
         raise ValueError("Target must be binary")
-    if (df["credit_score"].dropna().between(300, 850) == False).any():  # noqa: E712
+    if (df["credit_score"].dropna().between(300, 850) == False).any():
         raise ValueError("credit_score out of range")
     if (df["loan_amount"] <= 0).any():
         raise ValueError("loan_amount must be positive")
