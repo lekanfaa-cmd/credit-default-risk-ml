@@ -6,13 +6,18 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix: {python-version: ["3.10", "3.12"]}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "${{ matrix.python-version }}", cache: pip}
       - run: pip install -r requirements-dev.txt && pip install -e .
       - run: ruff check src tests api
-      - run: pytest -q
+      # Train a small model first, so the API tests load a model pickled with this job's
+      # scikit-learn version (the committed model may come from a newer release).
       - name: End-to-end smoke training (quick mode)
         run: python -m creditrisk.train --quick
+      - run: pytest -q
+        env:
+          CREDITRISK_MODEL_DIR: models/quick
