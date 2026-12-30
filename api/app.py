@@ -7,18 +7,17 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-import pandas as pd  # noqa: E402
-from fastapi import FastAPI  # noqa: E402
-from pydantic import BaseModel, Field  # noqa: E402
+import pandas as pd
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
 
-from creditrisk.predict import Scorer  # noqa: E402
+from creditrisk.predict import Scorer
 
 app = FastAPI(title="Credit Default Risk API", version="1.0.0")
-_scorer: Optional[Scorer] = None
+_scorer: Scorer | None = None
 
 
 def scorer() -> Scorer:
@@ -29,17 +28,17 @@ def scorer() -> Scorer:
 
 
 class Application(BaseModel):
-    annual_income: Optional[float] = Field(None, ge=0)
-    employment_years: Optional[float] = Field(None, ge=0)
+    annual_income: float | None = Field(None, ge=0)
+    employment_years: float | None = Field(None, ge=0)
     loan_amount: float = Field(..., gt=0)
     term_months: int = Field(..., ge=1, le=120)
     interest_rate: float = Field(..., ge=0, le=100)
     installment: float = Field(..., ge=0)
     credit_score: float = Field(..., ge=300, le=850)
     num_credit_lines: int = Field(..., ge=0)
-    credit_utilization: Optional[float] = Field(None, ge=0, le=1.5)
+    credit_utilization: float | None = Field(None, ge=0, le=1.5)
     delinquencies_2y: int = Field(..., ge=0)
-    months_since_last_delinquency: Optional[float] = Field(None, ge=0)
+    months_since_last_delinquency: float | None = Field(None, ge=0)
     inquiries_6m: int = Field(..., ge=0)
     existing_monthly_debt: float = Field(..., ge=0)
     education: str
