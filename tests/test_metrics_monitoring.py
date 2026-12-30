@@ -1,10 +1,15 @@
 import numpy as np
+import pandas as pd
 
 from creditrisk.metrics import (
-    best_threshold, decision_cost, gains_table, ks_statistic, operating_point, threshold_curve,
+    best_threshold,
+    decision_cost,
+    gains_table,
+    ks_statistic,
+    operating_point,
+    threshold_curve,
 )
 from creditrisk.monitoring import psi, subgroup_report
-import pandas as pd
 
 
 def test_ks_perfect_and_random():

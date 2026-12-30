@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from creditrisk.data import generate_dataset  # noqa: E402
+from creditrisk.data import generate_dataset
 
 
 @pytest.fixture(scope="session")

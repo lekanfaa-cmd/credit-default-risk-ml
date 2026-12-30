@@ -1,11 +1,12 @@
 import json
+import os
 
 import pytest
 
 from creditrisk import schema as S
 from creditrisk.config import ROOT
 
-MODEL_DIR = ROOT / "models"
+MODEL_DIR = ROOT / os.environ.get("CREDITRISK_MODEL_DIR", "models")
 pytestmark = pytest.mark.skipif(not (MODEL_DIR / "credit_model.joblib").exists(),
                                 reason="trained model not present (run `make train`)")
 
@@ -31,8 +32,8 @@ def test_metadata_has_threshold():
 def test_fastapi_endpoints(small_df):
     pytest.importorskip("fastapi")
     pytest.importorskip("httpx")
-    from fastapi.testclient import TestClient
     from api.app import app
+    from fastapi.testclient import TestClient
     client = TestClient(app)
     assert client.get("/health").json()["status"] == "ok"
     rec = small_df[S.MODEL_INPUTS].iloc[0].where(small_df[S.MODEL_INPUTS].iloc[0].notna(), None).to_dict()
